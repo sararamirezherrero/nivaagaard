@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gallery labels — Nivaagaard</title>
+<link rel="icon" href="mark.svg">
+<style>
+:root{--ink:#24241f;--red:#b53723;--muted:#63635e;--line:#d8d6cf;--paper:#f8f7f3;--serif:'Times New Roman',Times,serif;--pad:clamp(20px,3.15vw,72px);color:var(--ink);background:var(--paper);font:15px/1.35 'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+a,button,input{font:inherit;color:inherit}
+a{text-decoration:none}
+button{border:0;background:transparent;padding:0;cursor:pointer}
+a,button{display:inline-flex;align-items:center;gap:7px;min-height:40px}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover,a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:clamp(76px,10vh,102px);padding:0 var(--pad);border-bottom:1px solid var(--line);font-size:14px}
+#brand{gap:12px;font:clamp(31px,2.55vw,43px)/1 var(--serif);letter-spacing:-.055em}
+#brand img{width:1em}
+main{max-width:1390px;margin:auto;padding:clamp(24px,4vw,48px) var(--pad) 50px}
+h1{font:clamp(40px,4.9vw,66px)/1 var(--serif);letter-spacing:-.046em}
+.intro p{margin:12px 0 32px;max-width:650px;color:var(--muted)}
+#layout{display:grid;grid-template-columns:minmax(330px,2fr) minmax(0,3fr);gap:clamp(24px,4vw,74px);align-items:start}
+aside{position:sticky;top:15px}
+.search{display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #bbb9b2;background:white;min-height:48px}
+.search input{border:0;min-width:0;width:100%;font-size:16px;background:none;padding:9px 0}
+.search input:focus{outline:none}
+.search:focus-within{outline:2px solid var(--red);outline-offset:1px}
+#searchCount{font-size:13px;color:var(--muted)}
+nav{font-size:14px;min-height:45px}
+#results{border-block:1px solid var(--line);max-height:clamp(210px,54vh,660px);overflow:auto;scrollbar-width:thin}
+#results label{padding:14px 6px;display:grid;align-items:start;gap:12px;grid-template-columns:auto 1fr;cursor:pointer}
+#results label+label{border-top:1px solid var(--line)}
+#results label:hover{background:#efede7}
+#results input{accent-color:var(--red);margin:2px 0 0;width:18px;height:18px;cursor:pointer}
+#results small{display:block;color:var(--muted);margin-top:4px}
+#trio{color:var(--red);margin-top:6px;min-height:44px}
+#trio:hover{text-decoration:underline;text-underline-offset:3px}
+.tools{flex-wrap:wrap;justify-content:start;padding-bottom:16px}
+h2{font:clamp(24px,2.4vw,34px)/1.1 var(--serif);letter-spacing:-.035em;margin-right:auto}
+#clear{font-size:14px;margin-right:8px}
+#print{justify-content:center;min-height:44px;color:white;background:var(--red);border-radius:24px;padding:0 18px;font-size:14px}
+#print:hover:not(:disabled){background:#972815;color:white}
+article{background:white;border:1px solid var(--line);margin-bottom:16px}
+.face{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,1.8vw,22px);padding:clamp(20px,2.6vw,36px)}
+.copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.artist{font-size:15px;color:var(--red)}
+h3{font:clamp(24px,2.1vw,33px)/1.05 var(--serif);letter-spacing:-.024em;margin:8px 0 12px}
+.data{font-size:13px}
+.credit{font-size:12px;color:var(--muted);margin:4px 0 18px}
+.prompt{font-size:14px}
+.code{width:clamp(116px,12vw,164px);flex:none}
+.code img{width:100%;height:auto;image-rendering:pixelated}
+.cardTools{border-top:1px solid var(--line);padding:3px 20px;gap:15px;font-size:13px;flex-wrap:wrap}
+.cardTools button{margin-left:auto;color:var(--muted)}
+.empty{padding:32px 18px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:18px var(--pad)}
+@media(max-width:900px){#layout{grid-template-columns:minmax(265px,2fr) minmax(0,3fr)}.face{padding:18px}.code{width:108px}}
+@media(max-width:735px){#layout{display:block}aside{position:static;margin-bottom:16px}#results{max-height:min(28vh,245px)}.intro p{margin:10px 0 20px}#results label{padding:10px 4px}#print{padding:0 14px}.tools{gap:7px}#clear{margin-right:4px}.cardTools{padding:3px 14px}.face{padding:16px;flex-wrap:wrap}.copy{min-width:min(100%,165px)}.code{width:114px;margin:auto}.prompt{font-size:13px}.cardTools button span{display:none}header{height:64px}#brand{font-size:28px;gap:7px}}
+@page{size:auto;margin:13mm}
+@media print{
+ :root{background:white;color:black}
+ header,.intro,aside,.tools,.cardTools,footer,.empty{display:none!important}
+ main,#layout{display:block;margin:0;padding:0;max-width:none}
+ article{break-inside:avoid;page-break-inside:avoid;margin:0 0 4mm;border:.25mm solid #ccc}
+ .face{min-height:70mm;padding:7mm 8mm;gap:6mm;flex-wrap:nowrap}
+ .copy{min-width:0}
+ h3{font-size:17pt;margin:2.5mm 0}
+ .artist{font-size:11pt}
+ .code{width:38mm}
+ .data,.prompt{font-size:10pt}
+ .credit{font-size:9pt;margin:1mm 0 4mm}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="./" id="brand"><img src="mark.svg" alt="">Nivaagaard</a>
+<a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Timeline</a>
+</header>
+<main>
+<div class="intro">
+<h1>Gallery labels</h1>
+<p>Choose works to print or download individual QR codes. Scan a code with your phone to travel straight to the work on the timeline.</p>
+<noscript>Enable JavaScript to choose labels.</noscript>
+</div>
+<div id="layout">
+<aside aria-label="Choose works">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search by artist, title, year or inventory number" placeholder="Artist, title, year or inventory no."></label>
+<nav aria-label="Results"><span id="searchCount" role="status"></span><button id="all">Select all</button></nav>
+<div id="results"></div>
+<button id="trio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13a5 5 0 0 1 0 10H8M8 3 3 8l5 5"/></svg>Load the 1836 trio</button>
+</aside>
+<section aria-label="Label preview">
+<div class="flex tools"><h2 id="count" aria-live="polite"></h2><button id="clear" aria-label="Clear selection">Clear</button>
+<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg>Print labels</button></div>
+<p class="empty" id="empty" hidden>Select a work to preview its label.</p>
+<div id="labels"></div>
+</section>
+</div>
+</main>
+<footer>Independent visitor prototype by Sara Ramírez Herrero · Based on the collection of Nivaagaards Malerisamling</footer>
+<script src="art.js"></script>
+<script src="qr.js"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const query=byId('query'),results=byId('results'),labels=byId('labels');
+const trio=['061','107','199'];
+const catalog=new Map(works.map(w=>[w.id,w]));
+const start=new URLSearchParams(location.search).get('id');
+const selection=new Set(catalog.has(start)?[start]:trio);
+const rows=new Map(),previews=new Map();
+const norm=text=>text.toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+function element(tag,cls,text){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(text)el.textContent=text;
+ return el
+}
+const base='https://sararamirezherrero.github.io/nivaagaard/#';
+function preview(w){
+ const card=element('article'),face=element('div','face'),copy=element('div','copy');
+ copy.append(element('p','artist',w.artist),element('h3','',w.title),
+  element('p','data',[w.date,w.inv?'Inv. '+w.inv:''].filter(Boolean).join(' · ')),
+  element('p','credit','Nivaagaards Malerisamling'),
+  element('p','prompt',w.date==='1836'?'What else was painted in 1836? Scan to explore.':'Scan to explore this work on the timeline.'));
+ const code=element('a','code'),image=element('img');
+ image.alt='View '+w.title+' on the timeline';
+ image.src=labelsQR[w.id];
+ code.href=base+w.id;code.target='_blank';code.rel='noopener';code.append(image);
+ face.append(copy,code);
+ const tools=element('div','cardTools flex'),download=element('a','','Download QR ↓'),open=element('a','','Timeline ↗'),remove=element('button','','×');
+ download.href=image.src;download.download='Nivaagaard-'+w.id+'.png';
+ open.href=code.href;open.target='_blank';open.rel='noopener';
+ remove.prepend(element('span','','Remove'));
+ remove.setAttribute('aria-label','Remove '+w.title);
+ remove.onclick=()=>{
+  const next=card.nextElementSibling||card.previousElementSibling;
+  selection.delete(w.id);sync();
+  (next?.querySelector('button')||query).focus()
+ };
+ tools.append(download,open,remove);card.append(face,tools);
+ return card
+}
+function sync(){
+ for(const [id,card] of previews)if(!selection.has(id)){card.remove();previews.delete(id)}
+ for(const id of selection)if(!previews.has(id)){
+  const card=preview(catalog.get(id));labels.append(card);previews.set(id,card)
+ }
+ const n=selection.size;
+ byId('count').textContent=n+(n===1?' label':' labels');
+ byId('print').disabled=byId('clear').disabled=n===0;
+ byId('empty').hidden=n!==0;
+ for(const [id,row] of rows)row.tick.checked=selection.has(id);
+ filter()
+}
+for(const w of works){
+ const label=element('label'),tick=element('input'),name=element('span','',w.title);
+ name.append(element('small','',[w.artist,w.date,w.inv].filter(Boolean).join(' · ')));
+ tick.type='checkbox';
+ tick.onchange=()=>{if(tick.checked)selection.add(w.id);else selection.delete(w.id);sync()};
+ label.append(tick,name);results.append(label);
+ rows.set(w.id,{label,tick,text:norm([w.artist,w.title,w.date,w.inv].join(' '))})
+}
+const noResults=element('p','empty','No matches. Try an artist or year.');
+results.append(noResults);
+function filter(){
+ const terms=query.value.split(/\s+/).map(norm).filter(Boolean);
+ let count=0,allChecked=true;
+ for(const row of rows.values()){
+  row.label.hidden=!terms.every(term=>row.text.includes(term));
+  if(!row.label.hidden){count++;if(!row.tick.checked)allChecked=false}
+ }
+ byId('searchCount').textContent=count+(count===1?' work':' works');
+ byId('all').textContent=terms.length?'Select matches':'Select all';
+ byId('all').disabled=allChecked;
+ noResults.hidden=count!==0
+}
+query.oninput=()=>{filter();results.scrollTop=0};
+byId('all').onclick=()=>{for(const [id,row] of rows)if(!row.label.hidden)selection.add(id);sync()};
+byId('trio').onclick=()=>{query.value='';selection.clear();sync();trio.forEach(id=>selection.add(id));sync();results.scrollTop=0};
+byId('clear').onclick=()=>{selection.clear();sync()};
+byId('print').onclick=async()=>{
+ const images=Array.from(labels.querySelectorAll('img'));
+ await Promise.all(images.map(image=>image.decode().catch(()=>{})));
+ window.print()
+};
+sync();
+</script>
+</body>
+</html>

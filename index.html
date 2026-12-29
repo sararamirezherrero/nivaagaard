@@ -12,9 +12,12 @@
 <meta property="og:type" content="website">
 <title>Nivaagaard — A collection in time</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="visit.css?v=1"><link rel="stylesheet" href="map.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 011.5 1.5v10a2 2 0 01-2 2h-17a2 2 0 01-2-2V8A1.5 1.5 0 013 6.5Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="map-icon" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/></symbol>
 <symbol id="timeline" viewBox="0 0 24 24"><path d="M2 12h20M6 4v5m6-2v2m6-5v5M6 15v2m6-2v5m6-5v2"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -32,7 +35,8 @@
 </svg>
 <header>
 <button id="home" title="Start again"><img src="mark.svg" alt=""><span>Nivaagaard</span></button>
-<nav aria-label="View"><button id="timeTab" aria-pressed="true"><svg><use href="#timeline"/></svg>Timeline</button><button id="indexTab" aria-pressed="false"><svg><use href="#grid"/></svg>Index</button></nav>
+<nav aria-label="View"><button id="timeTab" aria-pressed="true"><svg><use href="#timeline"/></svg>Timeline</button><button id="indexTab" aria-pressed="false"><svg><use href="#grid"/></svg>Index</button><button id="mapTab" aria-haspopup="dialog"><svg><use href="#map-icon"/></svg>Map</button></nav>
+<button id="scanTab" aria-haspopup="dialog" title="Identify an artwork or scan a QR code"><svg><use href="#camera"/></svg>Scan</button>
 <div class="tools"><button id="find" aria-label="Search" title="Search (/)"><svg><use href="#search"/></svg><span>Search</span></button>
 <button id="filters" aria-label="Filters" title="Filters"><svg><use href="#sliders"/></svg><span>Filters</span><b hidden></b></button>
 <button id="about" aria-label="About this collection" title="About this collection"><svg><use href="#info"/></svg></button></div>
@@ -41,6 +45,12 @@
 <section id="gallery" tabindex="0" aria-label="Timeline. Drag to move, scroll to zoom, or use the arrow keys to travel.">
 <div id="strip"></div><div id="axis"><div id="ticks"></div><button id="year" title="Jump to a year" aria-label="Jump to a year"></button></div>
 </section>
+<aside id="focusBar" hidden aria-label="Selected artwork">
+<button id="focusTitle"><span></span><small></small></button>
+<button id="focusMap" title="Find on map" aria-label="Find on map"><svg><use href="#map-icon"/></svg></button>
+<button id="focusOpen" class="cta">Details</button>
+<button id="focusClose" aria-label="Clear selection"><svg><use href="#x"/></svg></button>
+</aside>
 <section id="index" hidden aria-label="Collection index">
 <div class="sort"><h1>The collection <sup></sup></h1><select id="sort" aria-label="Order works"><option value="date">By date</option><option value="artist">By artist</option><option value="title">By title</option></select></div><div id="cards"></div>
 </section>
@@ -61,6 +71,12 @@
 <div id="body"></div>
 </div></div></dialog>
 <dialog id="viewer" aria-label="Image viewer"><div id="pan"><div id="big"></div></div><button class="round close" aria-label="Close image"><svg><use href="#x"/></svg></button><div class="zoombar"><button id="less" aria-label="Zoom out"><svg><use href="#minus"/></svg></button><button id="factor" title="Fit image">1×</button><button id="more" aria-label="Zoom in"><svg><use href="#plus"/></svg></button></div></dialog>
+<dialog id="scanDialog" aria-labelledby="scanHeading">
+<div class="panelHead"><h2 id="scanHeading">Find a work</h2><button aria-label="Close scanner" class="close"><svg><use href="#x"/></svg></button></div>
+<div id="scanContent"></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="cameraFile" accept="image/*" capture="environment" hidden>
+</dialog>
 <div id="live" class="sr" aria-live="polite"></div>
-<script src="art.js"></script><script src="assets.js"></script><script src="main.js"></script>
+<script src="art.js"></script><script src="assets.js"></script><script src="map.js?v=1"></script><script src="main.js?v=visit1"></script><script src="visit.js?v=1"></script>
 </body></html>

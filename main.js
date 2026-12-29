@@ -197,12 +197,12 @@ function paint(){
  const ruler=$('ticks'),current=$('year');ruler.style.setProperty('--offset',d+'px');
  let label=axisDate;
  current.textContent=label(center);current.setAttribute('aria-label','Jump to year · '+label(center));
- const tickList=[];let lastX=-200,lastY='',minimumGap=W<620?94:140;
+ const drawnDates=new Set([center.year]);const tickList=[];let lastX=-200,lastY='',minimumGap=W<620?94:140;
  const centerGap=minimumGap*.59+current.textContent.length*(W<620?7:9);
  for(let i=0;i<points.length;i++){
   const px=d+points[i].x,year=label(list[i]);
-  if(px<year.length*5||px>W-year.length*5||Math.abs(px-W/2)<centerGap+Math.max(0,year.length-5)*5||px-lastX<Math.max(minimumGap,(lastY.length+year.length)*6+40)||year===lastY||year===label(center))continue;
-  const tick=el('span','tick',year);tick.style.left=px+'px';tickList.push(tick);lastX=px;lastY=year;
+  if(drawnDates.has(list[i].year)||px<year.length*5||px>W-year.length*5||Math.abs(px-W/2)<centerGap+Math.max(0,year.length-5)*5||px-lastX<Math.max(minimumGap,(lastY.length+year.length)*6+40)||year===lastY||year===label(center))continue;
+  drawnDates.add(list[i].year);const tick=el('span','tick',year);tick.style.left=px+'px';tickList.push(tick);lastX=px;lastY=year;
  }
  ruler.replaceChildren(...tickList);
  $('progress').value=idx/Math.max(1,list.length-1)*10000;
@@ -219,6 +219,7 @@ function setZoom(value,px=W/2){
  points=arrange(zoom);farLayout(points);x=coord(anchor)-offset;paint()
 }
 function travel(i,z=1,choose=true){
+ window.NivaVisit?.clear();
  if(!list.length)return;
  stopFlight();if(grid)toggle(false);
  const start=loc(x),startZoom=zoom,dest=clamp(i,0,list.length-1),dist=Math.abs(start-dest);
@@ -269,12 +270,14 @@ function renderIndex(){
  }));$('index').scrollTop=0
 }
 function toggle(on){
+ window.NivaVisit?.clear();
  const prev=loc(x);stopFlight();grid=on;gallery.hidden=on||!list.length;$('index').hidden=!on;document.body.classList.toggle('indexing',on);
  $('indexTab').setAttribute('aria-pressed',String(on));$('timeTab').setAttribute('aria-pressed',String(!on));
  if(on)renderIndex();else {layout();if(list.length)x=coord(prev);paint()}
 }
 $('indexTab').onclick=()=>toggle(true);$('timeTab').onclick=()=>toggle(false);$('sort').onchange=renderIndex;
 function apply(f=defaultFilters(),focus=null){
+ window.NivaVisit?.clear();
  stopFlight();filters=f;list=works.filter(w=>matches(w,f));selected=null;zoom=1;setList();
  if(grid){points=[];x=0}
  if(!grid&&list.length){
@@ -294,7 +297,7 @@ function row(w,click){
 function field(name){const v=el('input');v.placeholder=name;v.setAttribute('aria-label',name);box.append(v);v.focus();return v}
 function search(){
  openPanel('Search the collection');
- const input=field('Title, artist, place or year'),results=el('div','results'),header=el('h3'),action=button('',()=>{panel.close();apply({...defaultFilters(),query:input.value.trim()})},'cta');
+ const input=field('Title, artist, year or inventory number'),results=el('div','results'),header=el('h3'),action=button('',()=>{panel.close();apply({...defaultFilters(),query:input.value.trim()})},'cta');
  box.append(header,results,el('div','actions'));box.lastChild.append(action);
  function update(){
   const q=input.value.trim(),r=q?works.filter(w=>matches(w,{query:q})):[13,185,9,131,204,61].map(n=>byId[String(n).padStart(3,'0')]);
@@ -336,7 +339,9 @@ $('about').onclick=()=>{
  openPanel('A collection in time');
  box.append(el('p','','Follow four centuries of art from the Nivaagaard Collection in Nivå, Denmark. Drag the timeline, scroll or pinch to zoom, and select any work for a closer look. Click the red date to jump through time.'),
  el('p','','Spacing expands where works gather. Dates on the ruler are guides. A range is placed near its midpoint, and works without a date follow the last dated piece. The full dating appears in each entry.'),
- el('h3','','Short journeys'));
+ el('h3','','In the galleries'),
+ el('p','','Use Scan to recognise a painting or read a QR code. You can also search by inventory number. The map shows a suggested arrangement for this prototype. Actual displays change.'));
+ const tools=el('div','chips');tools.append(button('Scan a work',()=>{panel.close();$('scanTab').click()}),button('Museum map',()=>{panel.close();$('mapTab').click()}),link('Print QR labels ↗','labels.html'));box.append(tools,el('h3','','Short journeys'));
  for(const [name,ids] of stories)box.append(rowStory(name,ids));
  box.append(el('h3','','About this study'),el('p','','An independent prototype by Sara Ramírez Herrero, created for exploring The Nivaagaard Collection. This is not the museum’s official website. All 269 English catalogue entries are represented, including two records for Cornelis de Vos’s Portrait of a Lady.'),
  el('p','','Images and object information courtesy of Nivaagaards Malerisamling. Display copies are resized from the source files. Looking notes, subject groupings and English adaptations are part of this study. Special credits appear with individual works.'));
@@ -358,7 +363,7 @@ function related(w){
 }
 let sequence=[];
 function show(w){
- if(!w)return;stopFlight();
+ if(!w)return;window.NivaVisit?.endIntro();stopFlight();
  if(!detail.open){saved=document.activeElement;sequence=grid?ordered:list}
  if(!sequence.includes(w))sequence=works;
  active=w;const i=sequence.indexOf(w);
@@ -376,7 +381,7 @@ function show(w){
  const links=el('div','links');links.append(link('Museum record ↗',w.url));
  if(w.id!=='259')for(const id of w.wings?['234a','234']:[w.id])links.append(link((w.wings?(id==='234'?'Right wing':'Left wing'):'Original')+' ↗',assets.images[id]));
  body.append(links);if(['030','066'].includes(w.id))links.append(link('Image source ↗','https://via.ritzau.dk/pressemeddelelse/15159594/nivaagaards-malerisamling-fojer-kvindelige-malere-fra-dansk-1800-tal-til-samlingen?lang=da'));
- const actions=el('div','actions');actions.append(button('View on timeline',()=>{detail.close();if(!list.includes(w))apply();travel(list.indexOf(w))},'cta'));
+ const actions=el('div','actions');actions.append(button('View on timeline',()=>{detail.close();window.NivaVisit.go(w.id)},'cta'),button('Find on map',()=>window.NivaMap.open(w.id),'locateWork'));
  body.append(actions,el('h3','','Look closer at'));
  const section=el('div');section.id='related';
  for(const item of related(w)){const b=button('',()=>show(item));b.title=item.title;b.append(picture(item),el('small','',format(item)));section.append(b)}body.append(section);
@@ -385,7 +390,7 @@ function show(w){
 }
 function step(n){show(sequence[(sequence.indexOf(active)+n+sequence.length)%sequence.length])}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-detail.onclose=()=>{if(detail.open)return;document.title='Nivaagaard — A collection in time';try{history.replaceState(null,'',location.href.split('#')[0])}catch{};if(saved?.isConnected)saved.focus({preventScroll:true})};
+detail.onclose=()=>{if(detail.open)return;window.NivaVisit?.restore();if(saved?.isConnected&&!window.NivaVisit?.current())saved.focus({preventScroll:true})};
 const big=$('big'),pan=$('pan');let z=1,tx=0,ty=0,w0,h0,drag=false,loaded=false;
 const hands=new Map();
 function view(){
@@ -416,7 +421,7 @@ pan.onpointermove=e=>{
 pan.onpointerup=e=>{hands.delete(e.pointerId);if(!drag&&!hands.size)magnify(z>1?1:2.5,e.clientX-innerWidth/2,e.clientY-innerHeight/2)};
 pan.onpointercancel=e=>hands.delete(e.pointerId);
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||panel.open)return;
+ if(e.ctrlKey||e.altKey||e.metaKey||panel.open||document.querySelector('dialog[open]:not(#detail):not(#viewer)'))return;
  const key=e.key;
  if(viewer.open){if(key==='+'||key==='=')magnify(z*1.4);if(key==='-')magnify(z/1.4);return}
  if(detail.open){if(key==='ArrowLeft')step(-1);if(key==='ArrowRight')step(1);return}
@@ -432,6 +437,6 @@ addEventListener('keydown',e=>{
 function resize(){stopFlight();if(!grid&&list.length){const i=loc(x);layout();x=coord(i);paint()}if(viewer.open)view()}
 addEventListener('resize',resize);
 $('timeTab').setAttribute('aria-label','Timeline');$('indexTab').setAttribute('aria-label','Index');
-apply();
-function route(){const w=byId[location.hash.slice(1)];if(w){if(!list.includes(w))apply();if(!grid){x=coord(list.indexOf(w));paint()}show(w)}}
-addEventListener('hashchange',route);route();
+// Keep the plain collection available even when extra visitor tools fail to load.
+if(!byId[location.hash.slice(1)])apply();
+else apply(defaultFilters(),byId[location.hash.slice(1)]);
