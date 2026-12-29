@@ -132,7 +132,7 @@ function start(message){
  const samples=el('div','scanSamples');
  for(const id of ['061','131','013']){
   const w=byId[id],image=picture(w);
-  const b=button('',()=>analyse(image.firstElementChild));b.setAttribute('aria-label','Try '+w.title);b.title=w.title;b.append(image);
+  const b=button('',()=>{for(const other of samples.children)other.disabled=true;analyse(image.firstElementChild)});b.setAttribute('aria-label','Try '+w.title);b.title=w.title;b.append(image);
   samples.append(b)
  }
  content.append(el('p','scanDivider','Away from the museum? Try an example.'),samples);
@@ -218,7 +218,13 @@ async function analyse(src){
  const token=session;
  let canvas;
  try{
-  if(src instanceof HTMLImageElement)await src.decode();
+  if(src instanceof HTMLImageElement){
+   // A timeline picture may still be fetching the bundle before it has a src.
+   if(src.readyForDisplay&&!src.naturalWidth){
+    $('scanHeading').textContent='Loading example…';
+    await src.readyForDisplay
+   }else await src.decode()
+  }
   if(session!==token||!dialog.open)return;
   canvas=canvasOf(src)
  }catch{if(session===token)start('This image could not be opened. Try a JPEG or PNG.');return}
