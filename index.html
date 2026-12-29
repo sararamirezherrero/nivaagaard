@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Explore 269 entries from The Nivaagaard Collection across four centuries. An independent interactive prototype by Sara Ramírez Herrero.">
+<meta property="og:title" content="Nivaagaard — A collection in time">
+<meta property="og:description" content="Travel through four centuries of art. An independent interactive prototype by Sara Ramírez Herrero.">
+<meta property="og:image" content="https://sararamirezherrero.github.io/nivaagaard/cover.jpg">
+<meta property="og:type" content="website">
+<title>Nivaagaard — A collection in time</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="timeline" viewBox="0 0 24 24"><path d="M2 12h20M6 4v5m6-2v2m6-5v5M6 15v2m6-2v5m6-5v2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.6"/></symbol>
+<symbol id="surprise" viewBox="0 0 24 24"><path d="M2 6h2.5c6.5 0 7 12 14 12H22m-4-4 4 4-4 4M2 18h2.5c2 0 3.3-1.1 4.7-3m5.3-6.4C15.8 7 17.1 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M3 12h18M11 4l-8 8 8 8"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M21 12H3m10-8 8 8-8 8"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header>
+<button id="home" title="Start again"><img src="mark.svg" alt=""><span>Nivaagaard</span></button>
+<nav aria-label="View"><button id="timeTab" aria-pressed="true"><svg><use href="#timeline"/></svg>Timeline</button><button id="indexTab" aria-pressed="false"><svg><use href="#grid"/></svg>Index</button></nav>
+<div class="tools"><button id="find" aria-label="Search" title="Search (/)"><svg><use href="#search"/></svg><span>Search</span></button>
+<button id="filters" aria-label="Filters" title="Filters"><svg><use href="#sliders"/></svg><span>Filters</span><b hidden></b></button>
+<button id="about" aria-label="About this collection" title="About this collection"><svg><use href="#info"/></svg></button></div>
+</header>
+<main>
+<section id="gallery" tabindex="0" aria-label="Timeline. Drag to move, scroll to zoom, or use the arrow keys to travel.">
+<div id="strip"></div><div id="axis"><div id="ticks"></div><button id="year" title="Jump to a year" aria-label="Jump to a year"></button></div>
+</section>
+<section id="index" hidden aria-label="Collection index">
+<div class="sort"><h1>The collection <sup></sup></h1><select id="sort" aria-label="Order works"><option value="date">By date</option><option value="artist">By artist</option><option value="title">By title</option></select></div><div id="cards"></div>
+</section>
+<div id="status" hidden><span></span><button id="reset" aria-label="Clear all filters"><svg><use href="#x"/></svg></button></div>
+<div id="empty" hidden><h2>No works found</h2><button class="cta" id="clearEmpty">Show all works</button></div>
+</main>
+<footer>
+<button id="random" aria-label="Surprise me"><svg><use href="#surprise"/></svg><span>Surprise me</span></button>
+<div id="navigator"><button id="start"></button><div id="track"><canvas></canvas><div id="window"></div><input id="progress" type="range" min="0" max="10000" value="0" aria-label="Position in the collection"></div><button id="end"></button></div>
+<div id="zoom"><button id="minusBtn" aria-label="Zoom out"><svg><use href="#minus"/></svg></button><button id="scale" title="Reset zoom">100%</button><button id="plusBtn" aria-label="Zoom in"><svg><use href="#plus"/></svg></button><button id="overview" title="Fit collection" aria-label="Fit collection"><svg><use href="#fit"/></svg></button></div>
+</footer>
+<dialog id="panel"><div class="panelHead"><h2 id="heading"></h2><button aria-label="Close" class="close"><svg><use href="#x"/></svg></button></div><div id="contents"></div></dialog>
+<dialog id="detail" aria-label="Artwork details">
+<div id="detailGrid">
+<div id="photo"><button id="artButton" aria-label="Enlarge artwork"></button><button id="fullscreen" class="round" aria-label="Open full image"><svg><use href="#fit"/></svg></button></div>
+<div id="side">
+<div class="pageHead"><button id="prev" aria-label="Previous work"><svg><use href="#left"/></svg></button><span id="counter"></span><button id="next" aria-label="Next work"><svg><use href="#right"/></svg></button><button aria-label="Close" class="close"><svg><use href="#x"/></svg></button></div>
+<div id="body"></div>
+</div></div></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div id="pan"><div id="big"></div></div><button class="round close" aria-label="Close image"><svg><use href="#x"/></svg></button><div class="zoombar"><button id="less" aria-label="Zoom out"><svg><use href="#minus"/></svg></button><button id="factor" title="Fit image">1×</button><button id="more" aria-label="Zoom in"><svg><use href="#plus"/></svg></button></div></dialog>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="art.js"></script><script src="assets.js"></script><script src="main.js"></script>
+</body></html>
